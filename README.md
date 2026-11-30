@@ -32,9 +32,10 @@ on macOS, or one command in a terminal:
 xattr -dr com.apple.quarantine "/Applications/Sloth Suite.app"
 ```
 
-The source is **MIT licensed and free on GitHub**. Paying £5 buys the built
-app, the download, and an email address when it breaks — not access to the
-code. If you would rather build it yourself, the next section is how.
+The source is **MIT licensed and free on GitHub**, and the built app is
+published there as a free download too. £5 buys the archive, an install that
+puts it where you want it, and an email address when it breaks — not access
+to the code. If you would rather build it yourself, the next section is how.
 
 ---
 
