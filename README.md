@@ -11,6 +11,33 @@ model. The shell adds no cloud dependency of its own.
 
 ---
 
+## Get it
+
+**£5** — the built app, in one download:
+
+**[amrree.gumroad.com/l/sloth-suite](https://amrree.gumroad.com/l/sloth-suite)**
+
+```bash
+unzip SlothSuite-1.0.0-macos-universal.zip
+open "Sloth Suite.app"
+```
+
+One universal binary — arm64 and x86_64 in one — so it runs on an Intel Mac
+as well as an Apple Silicon one.
+
+The app is ad-hoc signed, so the first launch needs a right-click → **Open**
+on macOS, or one command in a terminal:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/Sloth Suite.app"
+```
+
+The source is **MIT licensed and free on GitHub**. Paying £5 buys the built
+app, the download, and an email address when it breaks — not access to the
+code. If you would rather build it yourself, the next section is how.
+
+---
+
 ## Requirements
 
 - macOS 13 or later for the shell (macOS 26 for the Mac services helper)
