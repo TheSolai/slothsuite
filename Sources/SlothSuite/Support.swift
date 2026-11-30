@@ -40,7 +40,7 @@ enum PathTools {
         if trimmed.hasPrefix("~/") {
             // The separator has to be re-added: dropping "~/" and
             // concatenating straight onto the home directory produces
-            // "/Users/amreProjects/..." — a path that does not exist.
+            // a path with no slash in it — one that does not exist.
             return NSHomeDirectory() + "/" + String(trimmed.dropFirst(2))
         }
         return trimmed

@@ -8,3 +8,6 @@ build/
 
 # Generated config (contains machine-specific paths)
 config.json
+
+# Release archives are build output, not source
+dist-archive/
