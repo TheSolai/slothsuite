@@ -13,7 +13,7 @@ model. The shell adds no cloud dependency of its own.
 
 ## Get it
 
-**£5** — the built app, in one download:
+**£7** — the built app, in one download:
 
 **[amrree.gumroad.com/l/sloth-suite](https://amrree.gumroad.com/l/sloth-suite)**
 
@@ -35,8 +35,7 @@ xattr -dr com.apple.quarantine "/Applications/Sloth Suite.app"
 ```
 
 The source is **MIT licensed and free on GitHub**, and the release carries it.
-£5 buys the built app, an install that puts it where you want it, and an email
-address when it breaks — not access to the code. If you would rather build it
+£7 buys the built app, an install that puts it where you want it, and every future update — not access to the code. If you would rather build it
 yourself, the next section is how.
 
 ---
