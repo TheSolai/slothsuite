@@ -17,6 +17,8 @@ model. The shell adds no cloud dependency of its own.
 
 **[amrree.gumroad.com/l/sloth-suite](https://amrree.gumroad.com/l/sloth-suite)**
 
+[Store page](https://thesolai.github.io/store/sloth-suite/) · [See it running](https://thesolai.github.io/slothsuite/)
+
 ```bash
 unzip SlothSuite-1.0.0-macos-universal.zip
 open "Sloth Suite.app"
