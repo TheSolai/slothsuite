@@ -268,6 +268,16 @@ final class SuiteController: NSObject, NSApplicationDelegate, WKNavigationDelega
         CommandLine.arguments.contains("--dark")
     }
 
+    /// An optional `--amount 760` for the snapshot.
+    ///
+    /// Some actions move something by a distance, and the distance is
+    /// different for each render in a series.
+    private static func snapshotAmount() -> Double? {
+        guard let index = CommandLine.arguments.firstIndex(of: "--amount"),
+              CommandLine.arguments.count > index + 1 else { return nil }
+        return Double(CommandLine.arguments[index + 1])
+    }
+
     /// Switch the appearance while the app is running.
     ///
     /// `--toggle-dark` renders the interface after the appearance has been
@@ -390,6 +400,22 @@ final class SuiteController: NSObject, NSApplicationDelegate, WKNavigationDelega
 
     private func performSnapshotAction(_ action: String) {
         switch action {
+        case "opendocument":
+            // The reader shows whatever was last open, and the library is
+            // fetched asynchronously, so at the moment the module is shown
+            // there may be nothing to show yet. The document is opened here
+            // instead, once the library has arrived, so a render of the
+            // reader shows a briefing rather than the empty state.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+                guard let self,
+                      let id = LearningStore.shared.lastReadDocumentId,
+                      LibraryStore.shared.document(id: id) != nil else {
+                    Log.shared.write("snapshot action — no document to open")
+                    return
+                }
+                self.openDocument(id: id)
+                Log.shared.write("snapshot action — opened the document")
+            }
         case "newnote":
             notesView.pressNewNoteForTest()
             Log.shared.write("snapshot action — pressed New Note")
@@ -434,6 +460,14 @@ final class SuiteController: NSObject, NSApplicationDelegate, WKNavigationDelega
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) { [weak self] in
                 self?.readerView.scrollBodyForTest(by: 760)
                 Log.shared.write("snapshot action — scrolled the reader down")
+            }
+        case "readerstep":
+            // The reader scrolled by a given number of points, so a series
+            // of renders can be made of it moving.
+            let amount = Self.snapshotAmount() ?? 760
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) { [weak self] in
+                self?.readerView.scrollBodyForTest(by: CGFloat(amount))
+                Log.shared.write("snapshot action — scrolled the reader by \(amount)")
             }
         default:
             Log.shared.write("snapshot action — unknown action \(action)")

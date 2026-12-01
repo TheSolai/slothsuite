@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sloth Suite — a native macOS learning desk for the books you actually read</title>
+<meta name="description" content="Sloth Suite turns papers and books into executive briefing decks, natively on macOS. Local models only — Ollama or Apple's on-device model. Five modules: Library, Reader, Notes, Review and the wrapped app.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sloth Suite — a native macOS learning desk for the books you actually read">
+<meta property="og:description" content="Papers and books in, executive briefing decks out. Native macOS, local models only, five modules in one window.">
+<meta property="og:image" content="media/02-reader.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <span class="mark">SLOTH SUITE</span>
+    <nav>
+      <a href="#modules">modules</a>
+      <a href="#reader">the reader</a>
+      <a href="#screens">screens</a>
+      <a href="#get">get it</a>
+      <a class="btn" href="https://github.com/TheSolai/slothsuite">GitHub</a>
+      <a class="btn" href="https://amrree.gumroad.com/l/sloth-suite">Get it — £5</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">native macOS · local models only · five modules, one window</p>
+    <h1>A learning desk that turns the book<br>you are meant to read into a <em>briefing</em>.</h1>
+    <p class="lede">
+      A paper is 40,000 words and you have an hour. Sloth Suite reads it with a model on your own
+      machine and hands back a briefing: the central argument, the key terms, the chapters that
+      matter, three takeaways per chapter and a sixty-second read-aloud of the whole thing.
+    </p>
+    <p class="lede">
+      Nothing is sent anywhere. The backend talks to a local Ollama daemon, or to Apple's own
+      on-device model, and the shell adds no cloud dependency of its own.
+    </p>
+    <div class="cta">
+      <a class="btn big" href="https://amrree.gumroad.com/l/sloth-suite">Get it — £5</a>
+      <a class="btn ghost big" href="#get">Build it yourself</a>
+    </div>
+    <pre class="cmd"><span class="p">$</span> unzip SlothSuite-1.0.0-macos-universal.zip
+<span class="p">$</span> open "Sloth Suite.app"
+
+  Library    5 of 5 documents
+  Reader     The Great God Pan · 8 chapters · 21,665 words
+              24 key terms · 30 keywords · 91 min saved
+  Stack running · qwen2.5:3b</pre>
+  </div>
+</section>
+
+<section class="band alt" id="modules">
+  <div class="wrap">
+    <h2>Five areas, one window.</h2>
+    <p class="sub">
+      The sidebar is generated from one list in the source, so the app and its navigation cannot
+      drift apart.
+    </p>
+    <div class="cols">
+      <div class="card">
+        <h3>The modules</h3>
+        <ul>
+          <li><strong>Library</strong> — every document on this machine, as a card grid</li>
+          <li><strong>Reader</strong> — the briefing, rendered natively, with find and listen</li>
+          <li><strong>Notes</strong> — notes you wrote, attached to the document they came from</li>
+          <li><strong>Review</strong> — reserved for spaced repetition</li>
+          <li><strong>App</strong> — the wrapped SlothRead web app, the synthesis engine</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What it is careful about</h3>
+        <ul>
+          <li>One <code>WKWebView</code> per app, kept alive and hidden — switching apps does not
+            destroy an in-flight synthesis</li>
+          <li>A supervisor that starts the backend, watches its health and restarts it</li>
+          <li>Drag-and-drop import, and export a briefing out as separate files</li>
+          <li>A <code>⌘K</code> command palette</li>
+          <li>Notes, favourites and read state live locally in
+            <code>~/Library/Application Support/SlothSuite/learning.json</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reader">
+  <div class="wrap">
+    <h2>The reader is the point.</h2>
+    <p class="sub">
+      A briefing is only useful if you can read it comfortably and hear it if you would rather not.
+      The reader is native — it fetches the briefing straight from the backend and renders it
+      itself, so it is findable, selectable and printable without the web app running.
+    </p>
+    <p class="sub">
+      Below: the real reader, on a real document, showing a ninety-nine minute book read down to
+      a ninety-one minute briefing.
+    </p>
+    <div class="media">
+      <video class="hero-video" controls playsinline preload="metadata" poster="media/sloth-demo-poster.png">
+        <source src="media/sloth-demo.mp4" type="video/mp4">
+        Your browser cannot play this video.
+        <a href="media/sloth-demo.mp4">Download the MP4 instead.</a>
+      </video>
+      <p class="caption">
+        The real app, scrolling through the briefing of <em>The Great God Pan</em> — central
+        argument, takeaways, glossary and the sixty-second recap.
+      </p>
+    </div>
+    <div class="media">
+      <img class="loop" src="media/sloth-demo.gif" alt="An animated loop of the Sloth Suite reader scrolling through a briefing" loading="lazy">
+      <p class="caption">
+        The same run as an animated loop, if you would rather not press play.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="shots" id="screens">
+  <div class="wrap">
+    <h2>The screens.</h2>
+    <p class="sub">
+      These are the real app. No mock-ups, no mock data — every document in these shots is a
+      public-domain title.
+    </p>
+    <figure>
+      <img src="media/01-library.png" alt="The Sloth Suite library, a card grid of the documents on the machine with their minutes saved">
+      <figcaption>The library — every document on the machine, with the minutes you have already saved on each one.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/02-reader.png" alt="The Sloth Suite reader showing the executive briefing for The Great God Pan">
+      <figcaption>The reader — the executive briefing, the term cloud, and the chapters in order.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/03-notes.png" alt="The Sloth Suite notes module, listing notes attached to documents">
+      <figcaption>Notes — written against the document they came from, not in a separate notebook.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/04-review.png" alt="The Sloth Suite review module, reserved for spaced repetition">
+      <figcaption>Review — the space reserved for spaced repetition.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/05-reader-popout.png" alt="The Sloth Suite reader popped out of the window, full width">
+      <figcaption>Popped out — the reader on its own, full width, with the chapter tabs across the top.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/06-audio.png" alt="The Sloth Suite audio window, showing the chapters and their scripts">
+      <figcaption>Audio — every chapter and its script, spoken in your Mac's own voice. No key, no network.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt numbers" id="numbers">
+  <div class="wrap">
+    <h2>What you get.</h2>
+    <div class="stats">
+      <div class="stat"><span class="n">5</span><span class="l">modules in one window</span></div>
+      <div class="stat good"><span class="n">0</span><span class="l">documents sent anywhere</span></div>
+      <div class="stat"><span class="n">1</span><span class="l">binary, arm64 and x86_64</span></div>
+      <div class="stat"><span class="n">MIT</span><span class="l">the licence</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="get">
+  <div class="wrap narrow">
+    <h2>Get it — £5</h2>
+    <p class="sub">
+      The built app is <strong>£5</strong>, one download, one universal binary, and it installs
+      itself wherever you want it.
+    </p>
+    <div class="cta">
+      <a class="btn big" href="https://amrree.gumroad.com/l/sloth-suite">Get it on Gumroad — £5</a>
+      <a class="btn ghost big" href="https://github.com/TheSolai/slothsuite/releases/tag/v1.0.0">Source archive</a>
+    </div>
+    <p class="note">
+      <strong>The source is MIT and it is public anyway.</strong> It is on GitHub and it stays
+      there, so you can read it, change it and ship it yourself. Paying £5 buys the built app, an
+      install that puts it where you want it, and an email address when it breaks. It does not buy
+      access to the code.
+    </p>
+    <p class="note">
+      <strong>Requirements:</strong> macOS 13 or later for the shell — macOS 26 for the Mac
+      services helper, which is what runs Apple's on-device model and the Mac voice. Building it
+      yourself needs the Xcode command line tools, Node 18+ and Python 3.11+.
+    </p>
+    <p class="note">
+      <strong>First launch:</strong> the app is ad-hoc signed, so macOS asks for a right-click →
+      <strong>Open</strong> once, or you can run
+      <code>xattr -dr com.apple.quarantine "/Applications/Sloth Suite.app"</code>.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>Sloth Suite</strong> — MIT licensed, © 2026 Annemarie Lee.
+    <div class="small">
+      <a href="https://github.com/TheSolai/slothsuite">Source on GitHub</a> ·
+      <a href="https://amrree.gumroad.com/l/sloth-suite">Buy the built app — £5</a> ·
+      <a href="https://thesolai.github.io/store/sloth-suite/">Store page</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
